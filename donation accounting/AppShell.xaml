@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="donation_accounting.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:donation_accounting"
+    xmlns:pages="clr-namespace:donation_accounting.Pages"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.FlyoutBackgroundColor="White"
+    Shell.ForegroundColor="#512BD4"
+    Shell.UnselectedColor="#6B7280"
+    Shell.TitleColor="#1F2937"
+    Shell.TabBarBackgroundColor="White"
+    Shell.TabBarForegroundColor="#512BD4"
+    Shell.TabBarUnselectedColor="#6B7280"
+    Title="Учёт донатов">
+
+    <!-- Заголовок бокового меню -->
+    <Shell.FlyoutHeader>
+        <Border BackgroundColor="{StaticResource Primary}"
+                Padding="20,28,20,20"
+                Stroke="Transparent">
+            <VerticalStackLayout Spacing="4">
+                <Label Text="Учёт донатов"
+                       TextColor="White"
+                       FontSize="18"
+                       FontAttributes="Bold" />
+                <Label Text="Благотворительность"
+                       TextColor="#DDD6F3"
+                       FontSize="13" />
+            </VerticalStackLayout>
+        </Border>
+    </Shell.FlyoutHeader>
+
+    <!-- Главная -->
+    <FlyoutItem Title="Главная" Route="main">
+        <ShellContent
+            Route="home"
+            ContentTemplate="{DataTemplate local:MainPage}" />
+    </FlyoutItem>
+
+    <!-- Взносы -->
+    <FlyoutItem Title="Взносы" Route="donations">
+        <Tab Title="Список взносов" Route="donlist">
+            <ShellContent
+                Route="donlistcontent"
+                ContentTemplate="{DataTemplate pages:DonationsPage}" />
+        </Tab>
+        <Tab Title="Добавить взнос" Route="adddon">
+            <ShellContent
+                Route="adddoncontent"
+                ContentTemplate="{DataTemplate pages:AddDonationPage}" />
+        </Tab>
+    </FlyoutItem>
+
+    <!-- Статистика -->
+    <FlyoutItem Title="Статистика" Route="statistics">
+        <ShellContent
+            Route="statscontent"
+            ContentTemplate="{DataTemplate pages:StatisticsPage}" />
+    </FlyoutItem>
+
+</Shell>

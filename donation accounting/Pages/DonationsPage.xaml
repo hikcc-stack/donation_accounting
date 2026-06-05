@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="donation_accounting.Pages.DonationsPage"
+             Title="Взносы"
+             BackgroundColor="#F0EEF8">
+
+    <!-- Grid: строка фильтра, итоги и список  -->
+    <Grid RowDefinitions="Auto,Auto,*"
+          Padding="16"
+          RowSpacing="12">
+
+        <!-- Фильтр по периоду -->
+        <Border Grid.Row="0"
+                BackgroundColor="White"
+                StrokeShape="RoundRectangle 12"
+                Stroke="{StaticResource Gray200}"
+                Padding="14">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Фильтр по периоду"
+                       FontAttributes="Bold"
+                       FontSize="14" />
+                <Grid ColumnDefinitions="*,16,*" ColumnSpacing="0">
+                    <Border Grid.Column="0"
+                            StrokeShape="RoundRectangle 8"
+                            Stroke="{StaticResource Gray200}"
+                            Padding="6,0">
+                        <DatePicker x:Name="FromDate"
+                                    DateSelected="OnDateFilterChanged" />
+                    </Border>
+                    <Label Grid.Column="1" Text="—"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center"
+                           FontSize="16" />
+                    <Border Grid.Column="2"
+                            StrokeShape="RoundRectangle 8"
+                            Stroke="{StaticResource Gray200}"
+                            Padding="6,0">
+                        <DatePicker x:Name="ToDate"
+                                    DateSelected="OnDateFilterChanged" />
+                    </Border>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- TableView с итогами за период -->
+        <TableView Grid.Row="1"
+                   HasUnevenRows="False"
+                   HeightRequest="210"
+                   Intent="Settings">
+            <TableRoot>
+                <TableSection Title="Итоги за период">
+                    <TextCell x:Name="TotalCell"
+                              Text="Всего пожертвовано"
+                              TextColor="#1F2937"
+                              DetailColor="#512BD4" />
+                    <TextCell x:Name="MedCell"
+                              Text="Медицина"
+                              TextColor="#1F2937"
+                              DetailColor="#E53935" />
+                    <TextCell x:Name="EduCell"
+                              Text="Образование"
+                              TextColor="#1F2937"
+                              DetailColor="#FFA000" />
+                    <TextCell x:Name="EcoCell"
+                              Text="Экология"
+                              TextColor="#1F2937"
+                              DetailColor="#00897B" />
+                </TableSection>
+            </TableRoot>
+        </TableView>
+
+        <!-- Список взносов -->
+        <CollectionView Grid.Row="2"
+                        x:Name="DonationsList"
+                        SelectionMode="Single"
+                        SelectionChanged="OnDonationSelected">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Удалить"
+                                           BackgroundColor="#E53935"
+                                           Invoked="OnDeleteSwipe" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+
+                        <Border BackgroundColor="White"
+                                StrokeShape="RoundRectangle 10"
+                                Stroke="{StaticResource Gray200}"
+                                Padding="12"
+                                Margin="0,4">
+                            <Grid ColumnDefinitions="6,*,Auto" ColumnSpacing="10">
+                                <BoxView Grid.Column="0"
+                                         WidthRequest="6"
+                                         CornerRadius="3"
+                                         VerticalOptions="Fill"
+                                         Color="{Binding CategoryColor}" />
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding Organization}"
+                                           FontAttributes="Bold"
+                                           FontSize="14" />
+                                    <Label Text="{Binding Category}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource Gray500}" />
+                                    <Label Text="{Binding DonationType}"
+                                           FontSize="11"
+                                           TextColor="{StaticResource Gray400}" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="2" Spacing="2"
+                                                     HorizontalOptions="End">
+                                    <Label Text="{Binding DisplayAmount}"
+                                           FontAttributes="Bold"
+                                           FontSize="14"
+                                           TextColor="{StaticResource Primary}"
+                                           HorizontalOptions="End" />
+                                    <Label Text="{Binding DisplayDate}"
+                                           FontSize="12"
+                                           TextColor="{StaticResource Gray500}"
+                                           HorizontalOptions="End" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

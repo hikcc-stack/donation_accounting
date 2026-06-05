@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="donation_accounting.Pages.StatisticsPage"
+             Title="Статистика"
+             BackgroundColor="#F0EEF8">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Общий итог -->
+            <Border BackgroundColor="{StaticResource Primary}"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="Transparent"
+                    Padding="16">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Итоговая сумма"
+                           TextColor="#DDD6F3"
+                           FontSize="13" />
+                    <Label x:Name="GrandTotalLabel"
+                           TextColor="White"
+                           FontAttributes="Bold"
+                           FontSize="30" />
+                    <Label x:Name="TotalCountLabel"
+                           TextColor="#DDD6F3"
+                           FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Прогресс к цели -->
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{StaticResource Gray200}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Прогресс к цели"
+                           FontAttributes="Bold"
+                           FontSize="15" />
+                    <ProgressBar x:Name="GoalBar"
+                                 ProgressColor="#4CAF50"
+                                 HeightRequest="12" />
+                    <Label x:Name="GoalProgressLabel"
+                           FontSize="13"
+                           TextColor="{StaticResource Gray500}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Гистограмма по категориям -->
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{StaticResource Gray200}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="По категориям"
+                           FontAttributes="Bold"
+                           FontSize="15" />
+                    <AbsoluteLayout x:Name="BarChart"
+                                    HeightRequest="180"
+                                    BackgroundColor="#F8F7FD" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- По типу взносов -->
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{StaticResource Gray200}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="По типу взносов"
+                           FontAttributes="Bold"
+                           FontSize="15" />
+                    <FlexLayout JustifyContent="SpaceAround" Wrap="Wrap">
+                        <Border BackgroundColor="#FFF8E1"
+                                StrokeShape="RoundRectangle 10"
+                                Stroke="Transparent"
+                                Padding="20,12"
+                                Margin="4">
+                            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                <Label x:Name="MoneyCountLabel" Text="0"
+                                       FontAttributes="Bold" FontSize="24"
+                                       TextColor="#FFA000"
+                                       HorizontalOptions="Center" />
+                                <Label Text="Денежных" FontSize="12"
+                                       HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border BackgroundColor="#E8F5E9"
+                                StrokeShape="RoundRectangle 10"
+                                Stroke="Transparent"
+                                Padding="20,12"
+                                Margin="4">
+                            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                <Label x:Name="GoodsCountLabel" Text="0"
+                                       FontAttributes="Bold" FontSize="24"
+                                       TextColor="#00897B"
+                                       HorizontalOptions="Center" />
+                                <Label Text="Вещами" FontSize="12"
+                                       HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border BackgroundColor="#EDE7F6"
+                                StrokeShape="RoundRectangle 10"
+                                Stroke="Transparent"
+                                Padding="20,12"
+                                Margin="4">
+                            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                <Label x:Name="TimeCountLabel" Text="0"
+                                       FontAttributes="Bold" FontSize="24"
+                                       TextColor="{StaticResource Primary}"
+                                       HorizontalOptions="Center" />
+                                <Label Text="Временем" FontSize="12"
+                                       HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Настройки -->
+            <Border BackgroundColor="White"
+                    StrokeShape="RoundRectangle 12"
+                    Stroke="{StaticResource Gray200}"
+                    Padding="16">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Настройки"
+                           FontAttributes="Bold"
+                           FontSize="15" />
+
+                    <!-- Напоминания -->
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label Text="Напоминания о взносах"
+                                   FontSize="14" />
+                            <Label Text="Получать уведомления"
+                                   FontSize="12"
+                                   TextColor="{StaticResource Gray500}" />
+                        </VerticalStackLayout>
+                        <Switch x:Name="RemindersSwitch"
+                                Grid.Column="1"
+                                VerticalOptions="Center"
+                                Toggled="OnReminderToggled" />
+                    </Grid>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource Gray200}" />
+
+                    <!-- Личная цель -->
+                    <Label Text="Личная цель пожертвований (₽)"
+                           FontSize="14"
+                           FontAttributes="Bold" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Border Grid.Column="0"
+                                StrokeShape="RoundRectangle 8"
+                                Stroke="{StaticResource Gray200}"
+                                Padding="4,0">
+                            <Entry x:Name="GoalEntry"
+                                   Placeholder="Введите сумму цели"
+                                   Keyboard="Numeric" />
+                        </Border>
+                        <Button Grid.Column="1"
+                                Text="Сохранить"
+                                Clicked="OnGoalSaveClicked"
+                                FontSize="13"
+                                Padding="12,8" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
